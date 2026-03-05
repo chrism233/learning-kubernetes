@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cache-pod
+  namespace: ckad
+spec:
+  containers:
+  - name: redis
+    image: redis:7-alpine
+    volumeMounts:
+    - name: cache-vol
+      mountPath: /data
+  volumes:
+  - name: cache-vol
+    emptyDir: {}

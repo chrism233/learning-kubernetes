@@ -1,0 +1,11 @@
+# ConfigMap - store configuration separately from the app
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: learning
+data:
+  # These values get injected into pods as environment variables
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  APP_TITLE: "My K8s Learning App"

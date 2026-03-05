@@ -1,0 +1,28 @@
+# This deployment has issues. Debug and fix it!
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-deploy
+  namespace: exam
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: broken
+  template:
+    metadata:
+      labels:
+        app: broken-app  # BUG: doesn't match selector above
+    spec:
+      containers:
+      - name: web
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            cpu: 50m   # BUG: limit < request (invalid)
+            memory: 128Mi

@@ -1,0 +1,12 @@
+# This pod has a bug. Find it and fix it!
+apiVersion: v1
+kind: Pod
+metadata:
+  name: broken-pod
+  namespace: ckad
+spec:
+  containers:
+  - name: web
+    image: ngiinx:latest
+    ports:
+    - containerPort: 80

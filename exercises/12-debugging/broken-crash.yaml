@@ -1,0 +1,11 @@
+# This pod will CrashLoopBackOff — find and fix the bug
+apiVersion: v1
+kind: Pod
+metadata:
+  name: crash-pod
+  namespace: ckad
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ['sh', '-c', 'echo "Starting app"; slep 3600']

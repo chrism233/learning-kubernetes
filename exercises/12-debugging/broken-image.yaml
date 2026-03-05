@@ -1,0 +1,12 @@
+# This pod won't pull its image — find and fix the bug
+apiVersion: v1
+kind: Pod
+metadata:
+  name: image-pod
+  namespace: ckad
+spec:
+  containers:
+  - name: web
+    image: ngnx:latest
+    ports:
+    - containerPort: 80

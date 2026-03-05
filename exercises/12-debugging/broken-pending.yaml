@@ -1,0 +1,14 @@
+# This pod will stay Pending — find and fix the bug
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pending-pod
+  namespace: ckad
+spec:
+  containers:
+  - name: app
+    image: nginx:alpine
+    resources:
+      requests:
+        memory: "64Gi"
+        cpu: "100m"

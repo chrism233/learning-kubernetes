@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ambassador-pod
+  namespace: ckad
+spec:
+  containers:
+  - name: app
+    image: nginx:alpine
+    ports:
+    - containerPort: 80
+  - name: ambassador
+    image: busybox:1.36
+    command: ['sh', '-c', 'echo "Ambassador proxying to external DB"; sleep 3600']

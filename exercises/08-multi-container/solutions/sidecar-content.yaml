@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: content-sync
+  namespace: ckad
+spec:
+  containers:
+  - name: web
+    image: nginx:alpine
+    ports:
+    - containerPort: 80
+    volumeMounts:
+    - name: content
+      mountPath: /usr/share/nginx/html
+  - name: sync
+    image: busybox:1.36
+    command: ['sh', '-c', 'while true; do echo "<h1>Updated: $(date)</h1>" > /content/index.html; sleep 10; done']
+    volumeMounts:
+    - name: content
+      mountPath: /content
+  volumes:
+  - name: content
+    emptyDir: {}
